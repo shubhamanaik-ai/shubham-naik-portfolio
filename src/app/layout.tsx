@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import profileData from '@/data/profile.json';
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://shubhamnaik.me',
+    url: 'https://shubham-naik-portfolio.vercel.app',
     title: `${profileData.personal.name} | ${profileData.personal.title}`,
     description: profileData.personal.bio,
     siteName: `${profileData.personal.name} Portfolio`,
@@ -54,6 +56,8 @@ export default function RootLayout({
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
